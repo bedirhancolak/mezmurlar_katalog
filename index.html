@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#e0e6ec">
+  <meta name="robots" content="noindex">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mezmurlar Bitumen · Kurumsal Katalog">
+  <meta property="og:description" content="Yolları Bağlayan Güç. Mezmurlar Bitumen’in 12 sayfalık interaktif kurumsal kataloğunu inceleyin.">
+  <meta property="og:image" content="assets/katalog.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="description" content="Mezmurlar Bitumen kurumsal kataloğu. Bitüm tedariği, uluslararası ticaret, kalite ve teslimat çözümleri.">
+  <title>Kurumsal Katalog · Mezmurlar Bitumen</title>
+  <link rel="icon" href="assets/mark.png">
+  <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="pages/02.webp">
+  <link rel="preload" as="image" href="pages/03.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="paper.js" defer></script>
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 3H4a1 1 0 0 0-1 1v5M15 3h5a1 1 0 0 1 1 1v5M9 21H4a1 1 0 0 1-1-1v-5M15 21h5a1 1 0 0 0 1-1v-5"/></symbol>
+  <symbol id="i-contract" viewBox="0 0 24 24"><path d="M3 9h5a1 1 0 0 0 1-1V3m6 0v5a1 1 0 0 0 1 1h5M3 15h5a1 1 0 0 1 1 1v5m6 0v-5a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5.5-4.5v15L7 15H3zM16 8.5a5 5 0 0 1 0 7M19 5.5a9.5 9.5 0 0 1 0 13"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5.5-4.5v15L7 15H3zM17 10l4.5 4.5m0-4.5L17 14.5"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m5.5 5.5 13 13m0-13-13 13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 5.35a1.25 1.25 0 0 1 1.85-1.1l11.4 6.65a1.27 1.27 0 0 1 0 2.2l-11.4 6.65a1.25 1.25 0 0 1-1.85-1.1Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1zm10 1v14"/></symbol>
+  <symbol id="i-page" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/></symbol>
+</svg>
+<header>
+  <div class="identity">
+    <a href="https://mezmurlar.com/" target="_blank" rel="noopener" aria-label="Mezmurlar Bitumen internet sitesi"><img src="assets/mezmurlar.webp" alt="Mezmurlar Bitumen" width="876" height="266"></a>
+    <span class="line"></span><h1>Kurumsal Katalog</h1>
+  </div>
+  <div class="actions">
+    <button id="sound" class="glass round" aria-label="Sayfa sesini aç" aria-pressed="false" data-tip="Sayfa sesini aç"><svg><use href="#i-mute"/></svg></button>
+  </div>
+</header>
+<main>
+  <div class="phone-mode glass" role="group" aria-label="Sayfa düzeni">
+    <button id="one"><svg><use href="#i-page"/></svg>Tek sayfa</button>
+    <button id="two"><svg><use href="#i-book"/></svg>Çift sayfa</button>
+  </div>
+  <div id="stage" aria-hidden="true"></div>
+  <canvas id="book" role="img" aria-label="Mezmurlar kurumsal kataloğu" aria-describedby="details"></canvas>
+  <div id="details" class="sr"></div>
+  <p id="announcer" class="sr" role="status" aria-atomic="true"></p>
+  <div id="notice" hidden>Katalog yükleniyor…</div>
+  <nav class="steps" aria-label="Katalogda gezinme">
+    <button id="prev" class="round glass" aria-label="Önceki sayfa" aria-keyshortcuts="ArrowLeft"><svg><use href="#i-prev"/></svg></button>
+    <button id="next" class="round glass" aria-label="Sonraki sayfa" aria-keyshortcuts="ArrowRight"><svg><use href="#i-next"/></svg></button>
+  </nav>
+  <div class="controls">
+    <nav id="previews" aria-label="Hızlı sayfa seçimi"></nav>
+    <div class="dock glass" role="group" aria-label="Katalog araçları">
+      <button id="grid" aria-label="Tüm sayfalar" aria-haspopup="dialog" aria-controls="overview"><svg><use href="#i-grid"/></svg><span>Sayfalar</span></button>
+      <span class="line"></span>
+      <button id="mode" aria-label="Tek sayfa göster" data-tip="Tek sayfa göster">
+        <svg><use href="#i-book"/></svg>
+        <span id="current">02–03</span><span class="total"><span>/</span> 12</span>
+      </button>
+      <span class="line"></span>
+      <div class="zoom">
+        <button id="minus" aria-label="Uzaklaştır" data-tip="Uzaklaştır"><svg><use href="#i-minus"/></svg></button>
+        <button id="level" aria-label="Boyutu sıfırla" data-tip="Ekrana sığdır">100%</button>
+        <button id="plus" aria-label="Yakınlaştır" data-tip="Yakınlaştır"><svg><use href="#i-plus"/></svg></button>
+      </div>
+      <span class="line"></span>
+      <button id="play" aria-label="Otomatik oynat" aria-pressed="false" data-tip="Otomatik oynat"><svg><use href="#i-play"/></svg></button>
+      <button id="expand" aria-label="Tam ekran" aria-pressed="false" data-tip="Tam ekran"><svg><use href="#i-expand"/></svg></button>
+    </div>
+  </div>
+</main>
+<dialog id="overview" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title">Tüm sayfalar</h2><button class="round" id="close" autofocus aria-label="Kapat"><svg><use href="#i-x"/></svg></button></div>
+  <div id="index"></div>
+</dialog>
+<noscript>Kataloğu görüntülemek için tarayıcınızda JavaScript’i etkinleştirin.</noscript>
+</body>
+</html>
